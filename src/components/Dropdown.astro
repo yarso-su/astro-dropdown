@@ -3,16 +3,14 @@ interface Props {
   'container-gap'?: number
   'content-origin'?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
   'content-z-index'?: number
-  'container-serie'?: string
 }
 
 const {
   'container-gap': gap = 4,
   'content-z-index': zIndex = 30,
-  'content-origin': origin = 'bottom-right',
-  'container-serie': serie = undefined
+  'content-origin': origin = 'bottom-right'
 }: Props = Astro.props
-const id = serie === undefined ? 'dropdown-menu' : `dropdown-menu-${serie}`
+const id = `dropdown-menu-${crypto.randomUUID()}`
 ---
 
 <div {id} class="astro_dropdown">

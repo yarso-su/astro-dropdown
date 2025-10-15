@@ -58,7 +58,6 @@ You're free to style the `<button>` and `<ul>` elements as you wish using whatev
 
 The `<Dropdown>` component has some optional custom attributes that you can use to customize its behavior:
 
-- `container-serie`: This attribute is used to set an identifier for the container element when using multiple dropdowns on the same page.
 - `container-gap`: This attribute sets the gap in pixels between the trigger element and the content element (default is `4`).
 - `content-origin`: This attribute sets the origin of the content element (default is `bottom-right`).
 - `content-z-index`: This attribute sets the z-index of the content element (default is `30`).
@@ -69,7 +68,6 @@ import { Dropdown } from "@yarso/astro-dropdown"
 
 ```html
 <Dropdown
-  container-serie="footer"
   container-gap={8}
   content-origin="top-left"
   content-z-index={10}
@@ -89,58 +87,13 @@ import { Dropdown } from "@yarso/astro-dropdown"
 </Dropdown>
 ```
 
-#### Multiple Dropdowns
-
-If you need multiple dropdowns on the same page (e.g., in header and footer), use the `container-serie` prop to avoid ID conflicts:
-
-```html
-<!-- Header -->
-<header>
-  <Dropdown>
-    <!-- Trigger element -->
-    <button> 
-      🚀
-    </button>
-    <!-- Content element -->
-    <div>
-      <ul>
-        <li>Item 1</li>
-        <li>Item 2</li>
-        <li>Item 3</li>
-      </ul>
-    </div>
-  </Dropdown>
-</header>
-
-<main>
-  <!-- The content of the page -->
-</main>
-
-<!-- Footer -->
-<footer>
-  <Dropdown container-serie="footer">
-    <!-- Trigger element -->
-    <button> 
-      🚀
-    </button>
-    <!-- Content element -->
-    <div>
-      <ul>
-        <li>Item a</li>
-        <li>Item b</li>
-        <li>Item c</li>
-      </ul>
-    </div>
-  </Dropdown>
-</footer>
-```
-
 ### How It Works
 
 - **Zero dependencies:** Pure vanilla JavaScript
 - **Zero configuration:** No setup needed
 - **Fully customizable:** Total control over child elements
 - **Lightweight:** ~6KB in production
+- **Multiple dropdown's**: Now supported automatically!
 
 ### Practical Example
 
