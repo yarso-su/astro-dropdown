@@ -93,7 +93,7 @@ import { Dropdown } from "@yarso/astro-dropdown"
 - **Zero configuration:** No setup needed
 - **Fully customizable:** Total control over child elements
 - **Lightweight:** ~6KB in production
-- **Multiple dropdown's**: Now supported automatically!
+- **Multiple dropdowns**: Now supported automatically!
 
 ### Practical Example
 
