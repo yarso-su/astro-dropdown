@@ -1,0 +1,46 @@
+{
+  "name": "@yarso/astro-dropdown",
+  "version": "1.0.0",
+  "description": "Simple, customizable dropdown menu utility for Astro with only vanilla JS",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "check": "astro check"
+  },
+  "peerDependencies": {
+    "astro": "^4.0.0 || ^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/ts-plugin": "^1.10.4",
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "astro-component",
+    "withastro",
+    "components",
+    "ui"
+  ],
+  "author": {
+    "name": "yarso",
+    "email": "social@yarso.dev",
+    "url": "https://yarso.dev"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.18.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yarso-su/astro-dropdown.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yarso-su/astro-dropdown/issues"
+  },
+  "homepage": "https://github.com/yarso-su/astro-dropdown#readme"
+}

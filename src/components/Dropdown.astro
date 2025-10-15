@@ -1,0 +1,141 @@
+---
+interface Props {
+  'container-gap'?: number
+  'content-origin'?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+  'content-z-index'?: number
+  'container-serie'?: string
+}
+
+const {
+  'container-gap': gap = 4,
+  'content-z-index': zIndex = 30,
+  'content-origin': origin = 'bottom-right',
+  'container-serie': serie = undefined
+}: Props = Astro.props
+const id = serie === undefined ? 'dropdown-menu' : `dropdown-menu-${serie}`
+---
+
+<div {id} class="astro_dropdown">
+  <slot />
+</div>
+
+<style>
+  .astro_dropdown {
+    position: relative;
+    display: block;
+    width: fit-content;
+  }
+
+  .astro_dropdown :global(> div) {
+    position: absolute;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .astro_dropdown :global(> div > ul) {
+    position: fixed;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+</style>
+
+<script is:inline define:vars={{ id, origin, gap, zIndex }}>
+  ;(() => {
+    const OPTS = {
+      duration: 150,
+      easing: 'ease-in-out',
+      fill: 'forwards'
+    }
+
+    const container = document.getElementById(id)
+
+    if (!container) {
+      console.error('astro-dropdown: Container not found')
+      return
+    }
+
+    const button = container.querySelector('button')
+    const content = container.querySelector('div')
+
+    if (!button || !content) {
+      console.error('astro-dropdown: Button or content element (div) not found')
+      return
+    }
+
+    const list = content.querySelector('ul')
+    if (!list) {
+      console.error('astro-dropdown: List element not found')
+      return
+    }
+
+    list.style.zIndex = zIndex
+
+    if (origin === 'bottom-right' || origin === 'bottom-left') {
+      content.style.bottom = '0px'
+      content.style.transform = `translateY(calc(100% + ${gap}px))`
+    } else {
+      content.style.top = '0px'
+      content.style.setProperty('top', `-${list.offsetHeight + gap}px`)
+    }
+
+    content.hidden = true
+    content.style.display = 'none'
+
+    button.setAttribute('aria-expanded', 'false')
+
+    let lastFocused = null
+
+    function openMenu() {
+      lastFocused = document.activeElement
+      content.hidden = false
+      content.style.display = ''
+      content.animate([{ opacity: '0' }, { opacity: '1' }], OPTS).onfinish =
+        () => {
+          button.setAttribute('aria-expanded', 'true')
+          document.body.style.overflow = 'hidden'
+          content.querySelector('a')?.focus()
+        }
+
+      if (origin.endsWith('right')) {
+        content.style.setProperty('right', `${list.offsetWidth}px`)
+      }
+    }
+
+    function closeMenu() {
+      content.animate([{ opacity: '1' }, { opacity: '0' }], OPTS).onfinish =
+        () => {
+          content.style.display = 'none'
+
+          setTimeout(() => {
+            if (content.style.display === 'none') {
+              content.hidden = true
+              lastFocused?.focus()
+            }
+          }, 300)
+
+          button.setAttribute('aria-expanded', 'false')
+          document.body.style.overflow = ''
+        }
+    }
+
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-expanded') === 'true') {
+        closeMenu()
+        return
+      }
+
+      openMenu()
+    })
+
+    document.addEventListener('click', e => {
+      if (
+        button.getAttribute('aria-expanded') === 'true' &&
+        !content.contains(e.target) &&
+        e.target !== content
+      ) {
+        closeMenu()
+      }
+    })
+  })()
+</script>
