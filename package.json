@@ -1,6 +1,6 @@
 {
   "name": "@yarso/astro-dropdown",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Simple, customizable dropdown menu utility for Astro with only vanilla JS",
   "type": "module",
   "exports": {
